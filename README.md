@@ -1,4 +1,4 @@
-# SCHOOL FEEDBACK ANALYSER
+# SCHOOL FEEDBACK TEXT ANALYSER
 
 A Python project that imports school survey comments, normalizes text, 
 identifies recurring topics with transparent keyword rules, exposes results through a 
@@ -30,6 +30,7 @@ Themes included: Sanitation, Transport, Teaching, Facilities, Food, Library, and
 ## SCREENSHOTS
 API:
 ![API](./screenshots/api_1_sfa.jpg)
+![API](./screenshots/api_2_sfa.jpg)
 ![API](./screenshots/api_3_sfa.jpg)
 
 Interactive API:
@@ -90,6 +91,26 @@ school_feedback_analyser/
 SURVEY CSV --> DATA IMPORT --> TEXT NORMALIZATION --> TOKENIZATION --> NOISE FILTERING --> KEYWORD ANALYSIS --> THEME DETECTION --> STATISTICAL SUMMARY --> REST API (--> JSON) & VISUAL REPORT (PNG CHART)
 ```
 
+**SURVEY IMPORT:** This project uses pandas as it provides tools with structured datasets. 
+
+**DATA IMPORT:** A CSV file is imported to be interpreted.
+
+**TEXT NORMALIZATION:** Raw feedback usually contains inconsistent formatting and comments in the dataset communicate basically the same thing but while running the code, it may be interpreted as different strings. This is solved by using text normalization.
+
+**TOKENIZATION:** Sentences are split into individual words to aid in sorting categories or themes by grouping words. Common words such as; the, are, is, we, he and she are stripped from the comments.
+
+**NOISE FILTERING:** This project implements noise filtering rules. A response is considered empty if it does not contain meaningful words, noise if it contains less than two useful words and usable if it passes these chacks. The system does not automatically discard duplicate comments because a lot of responses saying the same thing might me an important signal
+
+**KEYWORD ANALYSIS AND THEME DETECTION:** To identify recurring issues without manually reading every comment, this is done through keyword-based classification by grouping certain words under certain themes. For example; the theme sanitation will have the keywords “toilet”, “toilets”, “washroom”, “dirty”, “cleaning”.
+
+**STATISTICAL SUMMARY/ANALYSIS:** The algorithm calculates several useful metrics, such as; total rows, usable comments, empty comments, noise comments, unmatched comments, duplicate comments, average rating and theme frequencies.
+
+**VISUAL REPORT:** Matplotlib is used to create a horizontal bar chart. The chart displays identified themes, number of comments mentioning each theme and relative frequency of reported topics.
+
+**REST API:** FastAPI is used to make the analysis accessible through HTTP endpoints, allowing the python script to be integrated with other applications. The API exposes four endpoints; /health (checks API health) , /feedback/upload (imports summary) , /analysis/summary (returns analysis)  and /reports/visual (generates visual report). A JSON response is received when requested at /analysis/summary.
+
+**AUTOMATED TESTING WITH PYTEST:** There are two test files; tests/test_analysis.py and test/test_api.py. The analysis test checks for text normalization, tokenization, stop-word filtering, multiple theme classification, missing-column validation, empty and noise detection and statistical calculations. The API tests checks for health endpoint, invalid file uploads, successful CSV uploads, summary generation and visual report generation.
+
 ## REQUIREMENTS
 
 - Python 3.10 or newer
@@ -125,8 +146,17 @@ From the project root:
 ```bash
 python -m school_feedback.cli data/sample_feedback.csv
 ```
+This will:
+Import the sample dataset
+Normalize the comments
+Identify themes
+Calculate statistics
+Print the analysis
+Generate the visual report 
+
 ![API](./screenshots/api_1_sfa.jpg)
 
+![API](./screenshots/api_2_sfa.jpg)
 
 ![API](./screenshots/api_3_sfa.jpg)
 

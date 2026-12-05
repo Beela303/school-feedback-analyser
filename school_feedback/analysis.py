@@ -112,12 +112,6 @@ def analyse_feedback(frame: pd.DataFrame) -> dict:
         "duplicate_comments": int(usable["normalized"].duplicated().sum()),
         "average_rating": round(float(usable["rating"].mean()), 2) if usable["rating"].notna().any() else None,
         "themes": themes,
-        "limitations": [
-            "Themes are assigned by a small, transparent keyword dictionary, not by human understanding.",
-            "One comment can match multiple themes, so theme percentages can add up to more than 100%.",
-            "Counts show how often a topic appeared, not how severe it is or what caused it.",
-            "Review original comments and consult students before making decisions.",
-        ],
     }
 
 
