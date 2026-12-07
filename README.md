@@ -4,7 +4,7 @@ A Python project that imports school survey comments, normalizes text,
 identifies recurring topics with transparent keyword rules, exposes results through a 
 FastAPI API, creates a PNG chart, and tests the behaviour with pytest.
 
-PRESENTATION: [Presentation (PDF)](school-feedback-text-analyser-nabila-abubakar.pdf) (can be found in repo's folder)
+PRESENTATION: [Presentation (PDF)](school-feedback-text-analyser-nabila-abubakar.pdf) (can be found in the repository's folder)
 
 ![API](./screenshots/api_1_sfa.jpg)
 
@@ -87,6 +87,8 @@ school_feedback_analyser/
 ├── requirements.txt
 └── README.md
 ```
+## PROBLEM
+Thousands of comments hide useful issues.
 
 ## PROJECT PIPELINE
 ``` text
@@ -260,12 +262,3 @@ A sample file with 25 rows is included in `data/sample_feedback.csv`.
 6. Compare the remaining tokens with each theme's keyword list.
 7. Allow multiple themes per comment.
 8. Count comments assigned to each theme and calculate the percentage of usable comments.
-
-## INTERPRETATION LIMITS
-
-- A keyword match is a possible topic signal, not proof that the comment is positive or negative.
-- A comment can match multiple themes. Therefore, theme percentages may add up to more than 100%.
-- The word `late` is currently part of Transport, but context can matter; a keyword system can misclassify unusual sentences.
-- Short comments may be meaningful but are flagged as noise by the simple two-token rule.
-- Repeated comments are counted and a duplicate count is reported. Repetition may represent many students reporting the same issue, so duplicates are not removed.
-- Theme frequency does not establish severity, cause, representativeness, or what action the school should take.
