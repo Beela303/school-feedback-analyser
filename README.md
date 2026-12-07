@@ -4,6 +4,8 @@ A Python project that imports school survey comments, normalizes text,
 identifies recurring topics with transparent keyword rules, exposes results through a 
 FastAPI API, creates a PNG chart, and tests the behaviour with pytest.
 
+PRESENTATION: [Presentation (PDF)](School Feedback Text Analyser - Nabila Abubakar.pdf) (can be found in repo's folder)
+
 ![API](./screenshots/api_1_sfa.jpg)
 
 ## Technologies
